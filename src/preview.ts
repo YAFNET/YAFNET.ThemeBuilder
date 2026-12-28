@@ -40,6 +40,8 @@ export class Preview {
   private css = '';
   private width = 1280;
   private current = '';
+  /** Where a frame was put by the other one: its scroll event must not be sent back. */
+  private readonly synced: Partial<Record<Mode, number>> = {};
 
   constructor(stage: HTMLElement) {
     this.stage = stage;
@@ -119,10 +121,21 @@ export class Preview {
 
   private syncScroll(from: Mode): void {
     const top = this.document(from).documentElement.scrollTop;
-    const other = this.document(from === 'light' ? 'dark' : 'light').documentElement;
+    const echo = this.synced[from] !== undefined && Math.abs(this.synced[from] - top) <= 1;
+
+    this.synced[from] = undefined;
+
+    if (echo) {
+      return;
+    }
+
+    const to = from === 'light' ? 'dark' : 'light';
+    const other = this.document(to).documentElement;
 
     if (Math.abs(other.scrollTop - top) > 1) {
-      other.scrollTop = top;
+      // Bootstrap turns on smooth scrolling: the frames would stop each other in the middle of the animation
+      other.scrollTo({ top, behavior: 'instant' });
+      this.synced[to] = other.scrollTop;
     }
   }
 
