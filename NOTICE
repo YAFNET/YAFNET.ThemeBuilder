@@ -1,0 +1,29 @@
+YAF.NET Theme Builder
+Copyright (C) 2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+The YAF.NET Theme Builder is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+===============================================================================
+Third-party components
+===============================================================================
+
+These components are part of the published site and stay under their own licenses.
+
+Font Awesome Free (public/preview/*.woff2 and forum.min.css)
+  Copyright (c) Fonticons, Inc. (https://fontawesome.com)
+  Icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT License
+
+caniuse-lite
+  Data of https://caniuse.com, CC BY 4.0
+
+The following components are licensed under the MIT License:
+
+  Autoprefixer, PostCSS             Copyright 2013 Andrey Sitnik
+  Bootstrap                         Copyright (c) 2011-2026 The Bootstrap Authors
+  Bootswatch                        Copyright (c) 2013 Thomas Park
+  Browserslist                      Copyright 2014 Andrey Sitnik and other contributors
+  Choices.js                        Copyright (c) 2016 Josh Johnson
+  fflate                            Copyright (c) Arjun Barrett
+  Immutable.js                      Copyright (c) 2014-present, Lee Byron and other contributors
+  Sass                              Copyright (c) Google LLC

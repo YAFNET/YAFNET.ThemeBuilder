@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAF.NET Theme Builder</title>
+  <meta name="description" content="Create a theme for YetAnotherForum.NET in the browser: choose the colors, see the forum in light and dark, download the theme.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><img src="./icon.svg" alt="" width="32" height="32"> YAF.NET <span>Theme Builder</span></h1>
+    <div class="top-actions">
+      <button type="button" id="open">Open theme</button>
+      <input type="file" id="file" accept=".zip,application/zip" hidden>
+      <button type="button" id="download" class="main">Download theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <form id="settings" class="panel" autocomplete="off">
+      <fieldset class="start">
+        <label for="base">Start from</label>
+        <select id="base"></select>
+        <label for="kit">Forum version</label>
+        <select id="kit"></select>
+        <label class="check" id="webFontRow" hidden>
+          <input type="checkbox" id="webFont" aria-describedby="webFontHint">
+          <span>Use the web font of this theme<small id="webFontHint">Loaded from Google Fonts: Google gets the IP address of every visitor, here too</small></span>
+        </label>
+      </fieldset>
+      <div id="groups"></div>
+      <button type="button" id="reset">Reset all changes</button>
+    </form>
+
+    <main class="work">
+      <div class="bar">
+        <div class="tabs" id="pages" role="group" aria-label="Page"></div>
+        <div class="tabs" id="views" role="group" aria-label="Color mode">
+          <button type="button" data-view="light">Light</button>
+          <button type="button" data-view="split">Both</button>
+          <button type="button" data-view="dark">Dark</button>
+        </div>
+        <div class="tabs" id="widths" role="group" aria-label="Screen">
+          <button type="button" data-width="1280">Desktop</button>
+          <button type="button" data-width="390">Phone</button>
+        </div>
+        <span id="status" role="status"></span>
+      </div>
+
+      <div class="stage" id="stage" data-view="split">
+        <iframe data-mode="light" title="Preview in light mode"></iframe>
+        <iframe data-mode="dark" title="Preview in dark mode"></iframe>
+      </div>
+
+      <details class="contrast" id="contrast">
+        <summary id="contrastSummary">Readability</summary>
+        <ul id="contrastList"></ul>
+      </details>
+    </main>
+  </div>
+
+  <dialog id="downloadDialog" aria-labelledby="downloadTitle">
+    <form id="downloadForm" novalidate>
+      <h2 id="downloadTitle">Download theme</h2>
+      <label for="name">Name</label>
+      <input id="name" maxlength="50" required aria-describedby="nameHint" autocomplete="off">
+      <small id="nameHint">Also the name of the theme folder: letters, digits, - and _</small>
+      <label for="version">Version</label>
+      <input id="version" maxlength="20" autocomplete="off">
+      <label for="description">Description</label>
+      <input id="description" maxlength="200" autocomplete="off">
+      <label for="author">Author</label>
+      <input id="author" maxlength="200" autocomplete="off">
+      <label for="homepage">Website</label>
+      <input id="homepage" type="url" maxlength="200" placeholder="https://" autocomplete="off">
+      <p class="error" id="downloadError" role="alert"></p>
+      <p class="hint">Upload the ZIP file in <strong>Admin &gt; Settings &gt; Themes</strong> of your forum (from YAF.NET 4.2.4), or unpack it into the folder <code>wwwroot/css/themes</code>.</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="main" id="create">Download ZIP</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="bottom">
+    Everything runs in your browser, nothing is uploaded.
+    <a href="https://github.com/YAFNET/YAFNET.ThemeBuilder">Source code</a>
+    <a href="https://github.com/YAFNET/YAFNET/wiki/Customization">Theme documentation</a>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

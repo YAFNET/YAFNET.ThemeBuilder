@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# created from the npm packages of the theme kit by scripts/prepare-kits.mjs
+public/kits/
+*.tsbuildinfo
+.vs/
