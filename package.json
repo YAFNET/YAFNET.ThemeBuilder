@@ -15,6 +15,7 @@
   },
   "scripts": {
     "prepare": "node scripts/prepare-kits.mjs",
+    "add-version": "node scripts/add-version.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",

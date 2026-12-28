@@ -1,6 +1,5 @@
 // Writes the theme kits (npm package @yafnet/theme-kit, one version per forum version) to public/kits.
-// To add a forum version add another alias to package.json:
-//   npm install theme-kit-4.2.4@npm:@yafnet/theme-kit@4.2.4
+// To add a forum version: npm run add-version
 
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

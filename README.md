@@ -32,9 +32,13 @@ A push to `master` publishes the site to GitHub Pages.
 
 ### Add a forum version
 
+After the theme kit of a new YAF.NET version is published on npm:
+
 ```bash
-npm install --save-exact theme-kit-4.2.4@npm:@yafnet/theme-kit@4.2.4
+npm run add-version
 ```
+
+It adds the latest theme kit (or a certain one: `npm run add-version -- 4.2.4`) and builds all its themes as a test. Commit and push the change to publish it. To remove an old version: `npm uninstall theme-kit-4.2.3`.
 
 The builder offers every theme kit in `package.json`, the newest one is selected. The tests build all themes of each version.
 
