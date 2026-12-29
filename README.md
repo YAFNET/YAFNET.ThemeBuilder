@@ -6,7 +6,7 @@ Create a theme for [YetAnotherForum.NET](https://github.com/YAFNET/YAFNET) in th
 * Start from one of the themes of YAF.NET and change the colors, corners, borders, shadows and fonts.
 * See real forum pages in light and dark mode while you change them.
 * Get a list of the texts that are hard to read (WCAG contrast).
-* Download the theme as ZIP file, with preview images and mail templates. Upload it in **Admin > Settings > Themes** of your forum (from YAF.NET 4.2.4), or unpack it into `wwwroot/css/themes`.
+* Download the theme as ZIP file, with preview images, mail templates and a mirrored style sheet for right-to-left languages. Upload it in **Admin > Settings > Themes** of your forum (from YAF.NET 4.2.4), or unpack it into `wwwroot/css/themes`.
 * Open a downloaded theme again to change it.
 
 Everything runs in the browser, nothing is uploaded. The mail templates are the ones of the theme you started from.

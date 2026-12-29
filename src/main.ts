@@ -5,6 +5,7 @@ import { allSettings, fonts, groups, isColor, toScss, unsupported, type Setting,
 import {
   checkHomepage, checkName, createPackage, emptyInfo, packageJson, parseProject, readPackage, type Project, type ThemeInfo
 } from './themePackage';
+import type { Release } from './release';
 import type { Request } from './worker';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -240,7 +241,7 @@ async function scheduleCompile(): Promise<void> {
   try {
     do {
       compileAgain = false;
-      preview.setCss(await ask<string>({ type: 'compile', base: project.base, scss: scss(), release: false }));
+      preview.setCss(await ask<string>({ type: 'compile', base: project.base, scss: scss() }));
       effective = parseDefaults(await ask({ type: 'defaults', base: project.base, scss: scss() }));
     } while (compileAgain);
 
@@ -401,14 +402,15 @@ async function download(): Promise<void> {
   button.disabled = true;
 
   try {
-    const [css, email] = await Promise.all([
-      ask<string>({ type: 'compile', base, scss: scss(), release: true }),
+    const [{ css, rtl }, email] = await Promise.all([
+      ask<Release>({ type: 'release', base, scss: scss() }),
       fetchJson<Record<string, string>>(`${project.kit}/email/${base}.json`)
     ]);
 
     const license = kit.themes[base].license;
     const files: Record<string, string | Uint8Array> = {
       'bootstrap-forum.min.css': css,
+      'bootstrap-forum.rtl.min.css': rtl,
       'package.json': packageJson(project, license ? 'MIT' : 'Apache-2.0'),
       '_variables.scss': `// ${info.name}, created with the YAF.NET Theme Builder from the theme ${base}\n${scss()}\n${themeVariables()}`,
       ...email

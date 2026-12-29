@@ -1,13 +1,12 @@
-import autoprefixer from 'autoprefixer';
-import postcss from 'postcss';
-
 import { compileTheme, readDefaults } from './compiler';
 import type { Kit } from './kit';
+import { buildRelease } from './release';
 
 export type Request =
   | { type: 'load'; kit: Kit }
   | { type: 'defaults'; base: string; scss?: string }
-  | { type: 'compile'; base: string; scss: string; release: boolean };
+  | { type: 'compile'; base: string; scss: string }
+  | { type: 'release'; base: string; scss: string };
 
 let kit: Kit;
 
@@ -20,17 +19,11 @@ async function run(request: Request): Promise<unknown> {
     case 'defaults':
       return readDefaults(kit, request.base, request.scss);
 
-    case 'compile': {
-      const css = compileTheme(kit, request.base, request.scss, request.release);
+    case 'compile':
+      return compileTheme(kit, request.base, request.scss);
 
-      if (!request.release) {
-        return css;
-      }
-
-      const result = await postcss([autoprefixer({ overrideBrowserslist: 'defaults' })]).process(css, { from: undefined });
-
-      return result.css;
-    }
+    case 'release':
+      return buildRelease(kit, request.base, request.scss);
   }
 }
 
