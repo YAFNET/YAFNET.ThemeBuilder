@@ -27,7 +27,8 @@
     "postcss": "^8.5.35",
     "rtlcss": "^4.6.0",
     "sass": "^1.109.0",
-    "theme-kit-4.2.3": "npm:@yafnet/theme-kit@4.2.3"
+    "theme-kit-4.2.3": "npm:@yafnet/theme-kit@4.2.3",
+    "theme-kit-4.2.4": "npm:@yafnet/theme-kit@4.2.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
