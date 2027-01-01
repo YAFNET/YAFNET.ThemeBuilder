@@ -21,8 +21,10 @@ if (Object.hasOwn(dependencies, name)) {
   console.log(`The theme builder has the version ${version} already.`);
 } else {
   run(`npm install --save-exact ${name}@npm:@yafnet/theme-kit@${version}`, { stdio: 'inherit' });
-  run('npm run prepare', { stdio: 'inherit' });
-  run('npm test', { stdio: 'inherit' });
-
-  console.log(`\nThe version ${version} was added. Commit and push the changes to publish it.`);
 }
+
+// also for a version that was added before, its tests could have failed
+run('npm run prepare', { stdio: 'inherit' });
+run('npm test', { stdio: 'inherit' });
+
+console.log(`\nThe theme kit ${version} is ready. Commit and push the changes, if there are any, to publish it.`);

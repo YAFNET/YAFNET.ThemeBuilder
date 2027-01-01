@@ -15,6 +15,7 @@
   },
   "scripts": {
     "prepare": "node scripts/prepare-kits.mjs",
+    "update": "node scripts/update.mjs",
     "add-version": "node scripts/add-version.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
@@ -28,7 +29,8 @@
     "rtlcss": "^4.6.0",
     "sass": "^1.109.0",
     "theme-kit-4.2.3": "npm:@yafnet/theme-kit@4.2.3",
-    "theme-kit-4.2.4": "npm:@yafnet/theme-kit@4.2.4"
+    "theme-kit-4.2.4": "npm:@yafnet/theme-kit@4.2.4",
+    "theme-kit-4.2.5": "npm:@yafnet/theme-kit@4.2.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

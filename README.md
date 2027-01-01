@@ -30,9 +30,21 @@ npm run build
 
 A push to `master` publishes the site to GitHub Pages.
 
-### Add a forum version
+### Update to a new forum version
 
 After the theme kit of a new YAF.NET version is published on npm:
+
+```bash
+npm run update
+```
+
+It adds the latest theme kit, builds all its themes as a test and updates the pages of the preview. Commit and push the changes to publish them. It can be run again after an error.
+
+The pages are saved from the source of YAF.NET, which must be checked out in the same version, in a folder next to this repository or in the folder of the `YAFNET_DIR` environment variable. Docker (running) and the .NET SDK are required. `npm run update` is not `npm update`, which updates the npm packages.
+
+The two steps can also be run on their own:
+
+### Add a forum version
 
 ```bash
 npm run add-version
